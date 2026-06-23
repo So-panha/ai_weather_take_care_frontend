@@ -15,7 +15,7 @@ const saveSuccess = ref(false)
 const avatarInput = ref(null)
 const uploadingAvatar = ref(false)
 
-const API_BASE = import.meta.env.VITE_API_URL?.replace('/api/v1', '') || 'http://localhost:8000'
+const API_BASE = (import.meta.env.VITE_API_URL || '').replace('/api/v1', '') || (import.meta.env.DEV ? 'http://localhost:8000' : window.location.origin)
 
 const avatarSrc = computed(() => {
   if (authStore.user?.avatar_url) {

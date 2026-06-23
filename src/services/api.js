@@ -1,7 +1,10 @@
 import axios from 'axios'
 
 // Ensure we pick up the backend URL. If not specified, default to localhost:8000
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '')
+if (!API_URL && !import.meta.env.DEV) {
+  console.error('VITE_API_URL is not defined! API calls will fail.')
+}
 
 const api = axios.create({
   baseURL: API_URL,
