@@ -13,12 +13,12 @@ import { RouterView } from 'vue-router'
 .app-container {
   display: flex;
   flex-direction: column;
-  height: 100dvh;       /* exact viewport height — enables absolute child positioning */
+  min-height: 100dvh;   /* min viewport height */
   width: 100%;
   max-width: 480px;
   margin: 0 auto;
   position: relative;
-  overflow: hidden;
+  /* Natural scrolling on the body is better for PWA feel on most browsers */
   box-shadow: 0 0 20px rgba(0,0,0,0.5);
   background: var(--bg-primary);
 }

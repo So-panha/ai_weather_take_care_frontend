@@ -195,12 +195,12 @@ const handleGoogleSignIn = async () => {
 
 <style scoped>
 .view-login {
-  flex: 1;
+  min-height: 100dvh;
   display: flex;
   flex-direction: column;
-  padding: 3rem 1.5rem;
+  padding: 3rem 1.5rem 5rem 1.5rem; /* Increased top and bottom padding */
   align-items: center;
-  justify-content: center;
+  justify-content: center; /* Back to center but min-height handles overflow */
 }
 
 .brand-section {
