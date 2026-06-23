@@ -66,27 +66,25 @@ const router = createRouter({
   ]
 })
 
-// Public routes that don't require a token
+// Public routes that don't require authentication
 const publicRoutes = ['welcome', 'signin', 'signup']
 
-// Navigation guard: protect private routes + redirect already-logged-in users
-router.beforeEach((to, from, next) => {
+router.beforeEach((to, from) => {
   const token = localStorage.getItem('access_token')
 
+  // 1. If hitting a public route
   if (publicRoutes.includes(to.name)) {
-    // If already logged in, don't let them see signin/signup — send to home
-    if (token) {
-      return next({ name: 'home' })
-    }
-    return next()
+    // If already logged in, redirect to home
+    if (token) return { name: 'home' }
+    return true // Allow
   }
 
-  // Private route — must have a token
+  // 2. If hitting a private route without token
   if (!token) {
-    return next({ name: 'welcome' })
+    return { name: 'welcome' }
   }
 
-  next()
+  return true // Allow
 })
 
 export default router

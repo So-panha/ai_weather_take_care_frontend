@@ -36,7 +36,7 @@ export const useHistoryStore = defineStore('history', {
     async fetchHistory() {
       this.loading = true
       try {
-        const res = await api.get('/history/')
+        const res = await api.get('history/')
         this.items = res.data
       } catch (err) {
         this.error = err.response?.data?.detail || 'Failed to load history'
@@ -47,7 +47,7 @@ export const useHistoryStore = defineStore('history', {
 
     async addEntry(entry) {
       try {
-        const res = await api.post('/history/', entry)
+        const res = await api.post('history/', entry)
         this.items.unshift(res.data)
       } catch (err) {
         console.warn('Could not persist history entry:', err)

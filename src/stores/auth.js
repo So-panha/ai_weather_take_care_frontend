@@ -43,7 +43,7 @@ export const useAuthStore = defineStore('auth', {
         params.append('username', email)
         params.append('password', password)
 
-        const response = await api.post('/auth/login', params, {
+        const response = await api.post('auth/login', params, {
           headers: { 'Content-Type': 'application/x-www-form-urlencoded' }
         })
 
@@ -64,7 +64,7 @@ export const useAuthStore = defineStore('auth', {
 
     async fetchUser() {
       try {
-        const response = await api.get('/users/me')
+        const response = await api.get('users/me')
         this.user = response.data
       } catch (err) {
         // Silently clear auth state — the router guard or 401 interceptor handles redirect
@@ -82,7 +82,7 @@ export const useAuthStore = defineStore('auth', {
         const googleIdToken = await signInWithGoogle()
 
         // 2. Send to our backend to verify and create/login the user
-        const response = await api.post('/auth/google', { token: googleIdToken })
+        const response = await api.post('auth/google', { token: googleIdToken })
 
         this.token = response.data.access_token
         localStorage.setItem('access_token', this.token)
@@ -103,7 +103,7 @@ export const useAuthStore = defineStore('auth', {
       this.error = null
       try {
         // Step 1: Register — throws on duplicate email (400) or validation errors
-        await api.post('/auth/register', { email, username, password })
+        await api.post('auth/register', { email, username, password })
       } catch (err) {
         // Registration failed (e.g. "User with this email already exists." or validation errors)
         this.error = parseApiError(err, 'Registration failed')
@@ -125,7 +125,7 @@ export const useAuthStore = defineStore('auth', {
 
     async updateProfile(updates) {
       try {
-        const response = await api.put('/users/me', updates)
+        const response = await api.put('users/me', updates)
         this.user = response.data
       } catch (err) {
         console.warn('Profile update failed:', err)
@@ -137,7 +137,7 @@ export const useAuthStore = defineStore('auth', {
       try {
         const formData = new FormData()
         formData.append('file', file)
-        const response = await api.post('/users/me/avatar', formData, {
+        const response = await api.post('users/me/avatar', formData, {
           headers: { 'Content-Type': 'multipart/form-data' }
         })
         this.user = response.data

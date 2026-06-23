@@ -28,7 +28,7 @@ export const useWeatherStore = defineStore('weather', {
       this.loading = true
       this.error = null
       try {
-        const res = await api.get(`/weather/?city=${encodeURIComponent(targetCity)}`)
+        const res = await api.get(`weather/?city=${encodeURIComponent(targetCity)}`)
         this.currentWeather = res.data
         this.currentCity = targetCity
       } catch (err) {
@@ -43,7 +43,7 @@ export const useWeatherStore = defineStore('weather', {
       this.forecastLoading = true
       this.forecastError = null
       try {
-        const res = await api.get('/weather/forecast', { params: { city: targetCity } })
+        const res = await api.get('weather/forecast', { params: { city: targetCity } })
         this.hourly = res.data.hourly || []
         this.weekly = res.data.weekly || []
       } catch (err) {

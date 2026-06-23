@@ -13,7 +13,7 @@ export const useSettingsStore = defineStore('settings', {
     async fetchPreferences() {
       this.loading = true
       try {
-        const res = await api.get('/settings/preferences')
+        const res = await api.get('settings/preferences')
         this.preferences = res.data
       } catch (err) {
         this.error = err.response?.data?.detail || 'Failed to load preferences'
@@ -25,7 +25,7 @@ export const useSettingsStore = defineStore('settings', {
     async updatePreferences(prefs) {
       this.loading = true
       try {
-        const res = await api.put('/settings/preferences', prefs)
+        const res = await api.put('settings/preferences', prefs)
         this.preferences = res.data
       } catch (err) {
         this.error = err.response?.data?.detail || 'Failed to save preferences'
@@ -37,7 +37,7 @@ export const useSettingsStore = defineStore('settings', {
     async fetchPayments() {
       this.loading = true
       try {
-        const res = await api.get('/settings/payments')
+        const res = await api.get('settings/payments')
         this.payments = res.data
       } catch (err) {
         this.error = err.response?.data?.detail || 'Failed to load payment methods'
@@ -49,7 +49,7 @@ export const useSettingsStore = defineStore('settings', {
     async addPayment(paymentData) {
       this.loading = true
       try {
-        const res = await api.post('/settings/payments', paymentData)
+        const res = await api.post('settings/payments', paymentData)
         this.payments.push(res.data)
       } catch (err) {
         this.error = err.response?.data?.detail || 'Failed to add payment method'

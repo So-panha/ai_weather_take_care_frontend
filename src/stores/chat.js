@@ -24,7 +24,7 @@ export const useChatStore = defineStore('chat', {
           message: prompt,
           weather_data: weatherData || null
         }
-        const res = await api.post('/ai/chat', payload)
+        const res = await api.post('ai/chat', payload)
         const aiText = res.data.reply
 
         // Append AI response

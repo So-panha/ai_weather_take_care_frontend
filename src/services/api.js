@@ -1,7 +1,13 @@
 import axios from 'axios'
 
 // Ensure we pick up the backend URL. If not specified, default to localhost:8000
-const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '')
+// Priority: 1. Env Variable, 2. Dev Fallback, 3. Empty (Error)
+let API_URL = import.meta.env.VITE_API_URL || (import.meta.env.DEV ? 'http://localhost:8000/api/v1' : '')
+
+// Ensure trailing slash for consistent relative path joining
+if (API_URL && !API_URL.endsWith('/')) {
+  API_URL += '/'
+}
 if (!API_URL && !import.meta.env.DEV) {
   console.error('VITE_API_URL is not defined! API calls will fail.')
 }
